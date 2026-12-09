@@ -36,7 +36,21 @@
                                     {{ item.product.name }}
                                 </a>
                             </td>
-                            <td class="has-text-centered">{{ item.quantity }}</td>
+                            <td class="has-text-centered">
+                                <form action="{% url 'cart:cart_add' item.product.id %}"
+                                      method="post"
+                                      class="is-flex is-align-items-center is-justify-content-center">
+                                    {% csrf_token %}
+                                    {{ item.update_quantity_form.quantity }}
+                                    {{ item.update_quantity_form.override }}
+                                    <button class="button is-small is-primary is-outlined ml-2"
+                                            type="submit"
+                                            aria-label="Оновити кількість"
+                                            title="Оновити кількість">
+                                        <span class="is-size-6">🔄</span>
+                                    </button>
+                                </form>
+                            </td>
                             <td class="has-text-centered">
                                 <form action="{% url 'cart:cart_remove' item.product.id %}"
                                       method="post">
