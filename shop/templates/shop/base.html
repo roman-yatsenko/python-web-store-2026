@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Літера{% endblock %}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        .cart-button {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -0.5rem;
+            right: -0.5rem;
+        }
+    </style>
 </head>
 <body class="is-flex is-flex-direction-column" style="min-height: 100vh;">
     <header>
@@ -16,19 +28,16 @@
                     </a>
                 </div>
                 <div class="navbar-end">
+                    {% if cart|length %}
                     <div class="navbar-item">
-                        <a class="button is-light" href="{% url 'cart:cart_detail' %}" aria-label="Відкрити кошик" title="Кошик">
+                        <a class="button is-light cart-button" href="{% url 'cart:cart_detail' %}" aria-label="Відкрити кошик. Кількість товарів: {{ cart|length }}" title="Кошик">
                             <span class="icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none"
-                                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                     stroke-linejoin="round">
-                                    <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"></path>
-                                    <circle cx="10" cy="21" r="1"></circle>
-                                    <circle cx="19" cy="21" r="1"></circle>
-                                </svg>
+                                <i class="fa-solid fa-cart-shopping"></i>
                             </span>
+                            <span class="tag is-danger is-rounded cart-count" aria-hidden="true">{{ cart|length }}</span>
                         </a>
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </nav>
