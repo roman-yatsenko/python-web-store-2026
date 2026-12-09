@@ -16,6 +16,19 @@
             top: -0.5rem;
             right: -0.5rem;
         }
+
+        .navbar-dropdown form {
+            margin: 0;
+        }
+
+        .navbar-dropdown button.navbar-item {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            text-align: left;
+            font: inherit;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body class="is-flex is-flex-direction-column" style="min-height: 100vh;">
@@ -28,6 +41,22 @@
                     </a>
                 </div>
                 <div class="navbar-end">
+                    {% if user.is_authenticated %}
+                        <div class="navbar-item has-dropdown is-hoverable">
+                            <button class="navbar-link" type="button">{{ user.get_username }}</button>
+                            <div class="navbar-dropdown is-right">
+                                <span class="navbar-item has-text-grey-light" aria-disabled="true">Профіль</span>
+                                <form method="post" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+                                    <button class="navbar-item" type="submit">Вихід</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="navbar-item">
+                            <a class="button is-light" href="{% url 'login' %}">Вхід</a>
+                        </div>
+                    {% endif %}
                     {% if cart|length %}
                     <div class="navbar-item">
                         <a class="button is-light cart-button" href="{% url 'cart:cart_detail' %}" aria-label="Відкрити кошик. Кількість товарів: {{ cart|length }}" title="Кошик">
