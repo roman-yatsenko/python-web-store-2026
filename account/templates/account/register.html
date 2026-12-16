@@ -1,0 +1,130 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Реєстрація — Літера{% endblock %}
+
+{% block content %}
+    <section class="section" aria-labelledby="register-title">
+        <div class="columns is-centered">
+            <div class="column is-half-tablet is-two-fifth-desktop">
+                <div class="box">
+                    <h1 class="title has-text-centered" id="register-title">Створення облікового запису</h1>
+                    <p class="mb-4 has-text-centered">Заповніть форму для реєстрації.</p>
+
+                    {% if user_form.non_field_errors %}
+                        <div class="notification is-danger" role="alert">
+                            {{ user_form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="field">
+                            <label class="label" for="{{ user_form.username.id_for_label }}">Ім’я користувача</label>
+                            <div class="control">
+                                <input class="input{% if user_form.username.errors %} is-danger{% endif %}"
+                                       type="text"
+                                       name="{{ user_form.username.html_name }}"
+                                       id="{{ user_form.username.id_for_label }}"
+                                       value="{{ user_form.username.value|default_if_none:'' }}"
+                                       autocomplete="username"
+                                       required
+                                       autofocus>
+                            </div>
+                            {% for error in user_form.username.errors %}
+                                <p class="help is-danger">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="{{ user_form.first_name.id_for_label }}">Ім’я</label>
+                            <div class="control">
+                                <input class="input{% if user_form.first_name.errors %} is-danger{% endif %}"
+                                       type="text"
+                                       name="{{ user_form.first_name.html_name }}"
+                                       id="{{ user_form.first_name.id_for_label }}"
+                                       value="{{ user_form.first_name.value|default_if_none:'' }}"
+                                       autocomplete="given-name">
+                            </div>
+                            {% for error in user_form.first_name.errors %}
+                                <p class="help is-danger">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="{{ user_form.last_name.id_for_label }}">Прізвище</label>
+                            <div class="control">
+                                <input class="input{% if user_form.last_name.errors %} is-danger{% endif %}"
+                                       type="text"
+                                       name="{{ user_form.last_name.html_name }}"
+                                       id="{{ user_form.last_name.id_for_label }}"
+                                       value="{{ user_form.last_name.value|default_if_none:'' }}"
+                                       autocomplete="family-name">
+                            </div>
+                            {% for error in user_form.last_name.errors %}
+                                <p class="help is-danger">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="{{ user_form.email.id_for_label }}">Електронна пошта</label>
+                            <div class="control">
+                                <input class="input{% if user_form.email.errors %} is-danger{% endif %}"
+                                       type="email"
+                                       name="{{ user_form.email.html_name }}"
+                                       id="{{ user_form.email.id_for_label }}"
+                                       value="{{ user_form.email.value|default_if_none:'' }}"
+                                       autocomplete="email"
+                                       required>
+                            </div>
+                            {% for error in user_form.email.errors %}
+                                <p class="help is-danger">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="{{ user_form.password.id_for_label }}">Пароль</label>
+                            <div class="control">
+                                <input class="input{% if user_form.password.errors %} is-danger{% endif %}"
+                                       type="password"
+                                       name="{{ user_form.password.html_name }}"
+                                       id="{{ user_form.password.id_for_label }}"
+                                       autocomplete="new-password"
+                                       required>
+                            </div>
+                            {% for error in user_form.password.errors %}
+                                <p class="help is-danger">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="{{ user_form.password2.id_for_label }}">Повторити пароль</label>
+                            <div class="control">
+                                <input class="input{% if user_form.password2.errors %} is-danger{% endif %}"
+                                       type="password"
+                                       name="{{ user_form.password2.html_name }}"
+                                       id="{{ user_form.password2.id_for_label }}"
+                                       autocomplete="new-password"
+                                       required>
+                            </div>
+                            {% for error in user_form.password2.errors %}
+                                <p class="help is-danger">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="field mt-4">
+                            <div class="control">
+                                <button class="button is-primary is-fullwidth" type="submit">Створити обліковий запис</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <p class="mt-4 has-text-centered">
+                        Вже маєте обліковий запис?
+                        <a href="{% url 'login' %}">Увійти</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
