@@ -1,7 +1,7 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path
 
-from .views import register
+from .views import register, edit
 
 urlpatterns = [
     path('login/', auth_views.LoginView.as_view(), name='login'),
@@ -11,4 +11,5 @@ urlpatterns = [
     path('password-change/done/', auth_views.PasswordChangeDoneView.as_view(),
          name='password_change_done'),
     path('register/', register, name='register'),
+    path('edit', edit, name='edit'),
 ]

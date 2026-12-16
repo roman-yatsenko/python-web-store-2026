@@ -45,7 +45,7 @@
                         <div class="navbar-item has-dropdown is-hoverable">
                             <button class="navbar-link" type="button">{{ user.get_username }}</button>
                             <div class="navbar-dropdown is-right">
-                                <a class="navbar-item" href="{% url 'password_change' %}">Профіль</a>
+                                <a class="navbar-item" href="{% url 'edit' %}">Профіль</a>
                                 <form method="post" action="{% url 'logout' %}">
                                     {% csrf_token %}
                                     <button class="navbar-item" type="submit">Вихід</button>

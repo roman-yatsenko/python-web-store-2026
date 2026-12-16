@@ -1,0 +1,119 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Редагування профілю — Літера{% endblock %}
+
+{% block content %}
+    <section class="section" aria-labelledby="edit-profile-title">
+        <div class="columns is-centered">
+            <div class="column is-half-tablet is-two-fifth-desktop">
+                <div class="box">
+                    <h1 class="title has-text-centered" id="edit-profile-title">Редагування профілю</h1>
+
+                    {% if user_form.non_field_errors or profile_form.non_field_errors %}
+                        <div class="notification is-danger" role="alert">
+                            {{ user_form.non_field_errors }}
+                            {{ profile_form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="field">
+                            <label class="label" for="{{ user_form.first_name.id_for_label }}">Ім’я</label>
+                            <div class="control">
+                                <input class="input{% if user_form.first_name.errors %} is-danger{% endif %}"
+                                       type="text"
+                                       name="{{ user_form.first_name.html_name }}"
+                                       id="{{ user_form.first_name.id_for_label }}"
+                                       value="{{ user_form.first_name.value|default_if_none:'' }}"
+                                       autocomplete="given-name"
+                                       autofocus>
+                            </div>
+                            {% for error in user_form.first_name.errors %}
+                                <p class="help is-danger">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="{{ user_form.last_name.id_for_label }}">Прізвище</label>
+                            <div class="control">
+                                <input class="input{% if user_form.last_name.errors %} is-danger{% endif %}"
+                                       type="text"
+                                       name="{{ user_form.last_name.html_name }}"
+                                       id="{{ user_form.last_name.id_for_label }}"
+                                       value="{{ user_form.last_name.value|default_if_none:'' }}"
+                                       autocomplete="family-name">
+                            </div>
+                            {% for error in user_form.last_name.errors %}
+                                <p class="help is-danger">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="{{ user_form.email.id_for_label }}">Електронна пошта</label>
+                            <div class="control">
+                                <input class="input{% if user_form.email.errors %} is-danger{% endif %}"
+                                       type="email"
+                                       name="{{ user_form.email.html_name }}"
+                                       id="{{ user_form.email.id_for_label }}"
+                                       value="{{ user_form.email.value|default_if_none:'' }}"
+                                       autocomplete="email"
+                                       required>
+                            </div>
+                            {% for error in user_form.email.errors %}
+                                <p class="help is-danger">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="{{ profile_form.birthdate.id_for_label }}">Дата народження</label>
+                            <div class="control">
+                                <input class="input{% if profile_form.birthdate.errors %} is-danger{% endif %}"
+                                       type="date"
+                                       name="{{ profile_form.birthdate.html_name }}"
+                                       id="{{ profile_form.birthdate.id_for_label }}"
+                                       value="{{ profile_form.birthdate.value|date:'Y-m-d'|default_if_none:'' }}">
+                            </div>
+                            {% for error in profile_form.birthdate.errors %}
+                                <p class="help is-danger">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="field">
+                            {% if profile_form.instance.photo %}
+                                <p class="help mt-2">Поточне фото:</p>
+                                <figure class="image is-128x128 mt-3">
+                                    <img class="is-rounded"
+                                         src="{{ profile_form.instance.photo.url }}"
+                                         alt="Поточне фото профілю">
+                                </figure>
+                            {% endif %}
+                            <label class="label" for="{{ profile_form.photo.id_for_label }}">Змінити фото</label>
+                            <div class="control">
+                                <input class="input{% if profile_form.photo.errors %} is-danger{% endif %}"
+                                       type="file"
+                                       name="{{ profile_form.photo.html_name }}"
+                                       id="{{ profile_form.photo.id_for_label }}"
+                                       accept="image/*">
+                            </div>
+                            {% for error in profile_form.photo.errors %}
+                                <p class="help is-danger">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div class="field mt-4">
+                            <div class="control">
+                                <button class="button is-primary is-fullwidth" type="submit">Зберегти зміни</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <p class="mt-4 has-text-centered">
+                        <a href="{% url 'password_change' %}">Змінити пароль</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
